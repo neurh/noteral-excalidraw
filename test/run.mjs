@@ -83,6 +83,8 @@ try {
   await tab.goto(pathToFileURL(path.join(out, "index.html")).href);
   await tab.evaluate(() => window.__loaded);
   const d0 = await tab.evaluate(() => window.__h.dump());
+  const icons = await tab.evaluate(() => [...window.__h.state.types.values()].map((t) => t.icon));
+  ok("page and block type icons use the lucide: form", icons.every((i) => /^lucide:[a-z0-9-]+$/.test(i)), icons.join(", "));
   ok("registers types, commands, menus", d0.types.length === 3 && d0.commands.length === 4 && d0.menus.length === 3, JSON.stringify([d0.types, d0.commands, d0.menus]));
 
   // ── drawing page ──
@@ -206,7 +208,7 @@ try {
 
   // ── external update (another pane writing data) ──
   const otherScene = { elements: [{ type: "diamond", x: 50, y: 50, width: 120, height: 90 }] };
-  await tab.evaluate(({ id, data }) => window.__h.pushProps(`plugin:excalidraw.drawing#${id}`, { data, pageId: id, title: "Renamed", editable: true }), { id: pageId, data: otherScene });
+  await tab.evaluate(({ id, data }) => window.__h.pushProps(`plugin:${window.__manifest.id}:excalidraw.drawing#${id}`, { data, pageId: id, title: "Renamed", editable: true }), { id: pageId, data: otherScene });
   const replaced = await waitFor(() => tab.evaluate((id) => {
     const d = window.__h.state.nodeData.get(id);
     return d && d.n === 1 ? d : null;

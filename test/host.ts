@@ -25,6 +25,8 @@ const state = {
 };
 
 const MAX_MESSAGE = 512 * 1024;
+/** View keys are "plugin:<plugin id>:<type>#<instance>", like CustomNodeView and CustomBlock make them. */
+const ownerPrefix = () => `plugin:${(window as any).__manifest.id}:`;
 const frames = new Map<string, HTMLIFrameElement>();
 let viewHandler: ((name: string, payload: Json, view: string) => unknown) | null = null;
 let optionsHandler: ((options: Json, changed: string[]) => unknown) | null = null;
@@ -122,9 +124,11 @@ async function callMethod(method: string, p: Json): Promise<Json> {
     case "views.post": {
       const size = JSON.stringify(p).length;
       if (size > MAX_MESSAGE) throw new Error("Message is larger than 512 KB.");
+      // Same as Noteral 2.1's views.post: the view key gets "plugin:<id>:" put in front.
+      const wanted = p.view ? `${ownerPrefix()}${p.view}` : "";
       let delivered = 0;
       for (const [key, frame] of frames) {
-        if (p.view && key !== p.view && !key.startsWith(`${p.view}#`)) continue;
+        if (wanted && key !== wanted && !key.startsWith(`${wanted}#`)) continue;
         frame.contentWindow?.postMessage({ __nv: 1, type: "message", name: p.name, payload: p.payload }, "*");
         delivered++;
       }
@@ -243,13 +247,13 @@ const h = {
     const def = state.types.get("excalidraw.drawing");
     const page = pageInfo(pageId);
     const props = { data: state.nodeData.get(pageId), pageId, title: page.title, icon: "", type: def.type, editable: true, layout: "full" };
-    const frame = mount(`plugin:excalidraw.drawing#${pageId}`, def.html, props, true, "page", 0);
+    const frame = mount(`${ownerPrefix()}excalidraw.drawing#${pageId}`, def.html, props, true, "page", 0);
     document.getElementById(into)!.replaceChildren(frame);
   },
   async mountBlock(type: string, blockId: string, data: Json, into = "side") {
     const def = state.types.get(type);
     state.blockData.set(blockId, data);
-    const frame = mount(`plugin:${type}#${blockId}`, def.html, { data, blockId, editable: true, type }, false, "block", def.height ?? 120);
+    const frame = mount(`${ownerPrefix()}${type}#${blockId}`, def.html, { data, blockId, editable: true, type }, false, "block", def.height ?? 120);
     document.getElementById(into)!.appendChild(frame);
   },
   pushProps(key: string, props: Json) {

@@ -79,7 +79,7 @@ class ExcalidrawPlugin extends Plugin {
         type: DRAWING,
         title: "Excalidraw drawing",
         description: "A whiteboard for diagrams, sketches and wireframes.",
-        icon: "pencil-ruler",
+        icon: "lucide:pencil-ruler",
         html: viewHtml("drawing", 200),
         defaultData: {},
         layout: "full",
@@ -88,7 +88,7 @@ class ExcalidrawPlugin extends Plugin {
         type: SKETCH,
         title: "Excalidraw sketch",
         description: "Draw right inside the page.",
-        icon: "pencil-ruler",
+        icon: "lucide:pencil-ruler",
         keywords: ["excalidraw", "draw", "drawing", "sketch", "whiteboard", "diagram", "canvas"],
         html: viewHtml("sketch", sketchHeight),
         defaultData: {},
@@ -98,7 +98,7 @@ class ExcalidrawPlugin extends Plugin {
         type: EMBED,
         title: "Excalidraw embed",
         description: "Show a drawing page here. It updates as the drawing changes.",
-        icon: "shapes",
+        icon: "lucide:shapes",
         keywords: ["excalidraw", "drawing", "embed", "diagram", "whiteboard", "preview"],
         html: viewHtml("embed", 120),
         defaultData: {},
@@ -152,7 +152,10 @@ class ExcalidrawPlugin extends Plugin {
   }
 
   /** Sends the editor bundle to one view, in pieces under the 512 KB message cap. */
-  private async sendBundle(view: string) {
+  private async sendBundle(fullKey: string) {
+    // view:message gives the full key ("plugin:<id>:<type>#<instance>"); views.post adds the
+    // "plugin:<id>:" part itself in Noteral 2.1 and earlier, so pass only the rest.
+    const view = fullKey.replace(/^plugin:[^:]+:/, "");
     const rid = `${Date.now().toString(36)}-${++this.transfers}`;
     for (let i = 0; i < PACK.length; i++) {
       await this.app.views.post({
