@@ -1,0 +1,14 @@
+{
+  "id": "com.neurh.noteral-excalidraw",
+  "name": "noteral excalidraw",
+  "version": "0.1.0",
+  "sdkVersion": "2.1.0",
+  "description": "",
+  "author": "HUSSEIN",
+  "repo": "neurh/noteral-excalidraw",
+  "entry": "main.js",
+  "permissions": [
+    "editor.read",
+    "ui.notify"
+  ]
+}
