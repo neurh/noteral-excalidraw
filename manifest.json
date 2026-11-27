@@ -1,7 +1,7 @@
 {
   "id": "com.neurh.noteral-excalidraw",
   "name": "Excalidraw",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "sdkVersion": "2.1.0",
   "description": "The real Excalidraw whiteboard in Noteral: drawing pages, inline sketches and live embeds, with a shared library and copy as SVG/PNG.",
   "author": "HUSSEIN",
