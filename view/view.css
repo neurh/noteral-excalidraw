@@ -1,0 +1,169 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html[data-xmode="drawing"],
+html[data-xmode="drawing"] body,
+html[data-xmode="drawing"] #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+.x-fill {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+/* Excalidraw's own font for its UI is Assistant; we ship it, but fall back to the app's. */
+.excalidraw {
+  --ui-font: Assistant, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ── sketch block ── */
+.x-sketch {
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25));
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg, transparent);
+}
+
+.x-sketch-canvas {
+  position: relative;
+  width: 100%;
+}
+
+.x-handle {
+  height: 12px;
+  cursor: ns-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--border, rgba(127, 127, 127, 0.2));
+  touch-action: none;
+  user-select: none;
+}
+
+.x-handle span {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--text-muted, rgba(127, 127, 127, 0.5));
+  opacity: 0.5;
+}
+
+.x-drag-room {
+  height: 360px;
+}
+
+.x-handle:hover span {
+  opacity: 0.9;
+}
+
+.x-status {
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: var(--text-muted, #888);
+  background: var(--island-bg-color, transparent);
+  white-space: nowrap;
+  align-self: center;
+}
+
+.x-status.is-error {
+  color: #e03131;
+}
+
+/* ── embed block ── */
+.x-embed {
+  border: 1px solid var(--border, rgba(127, 127, 127, 0.25));
+  border-radius: 10px;
+  overflow: hidden;
+  font: 13px/1.4 var(--font-ui, system-ui, sans-serif);
+  color: var(--text, inherit);
+  background: var(--bg, transparent);
+}
+
+.x-embed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border, rgba(127, 127, 127, 0.2));
+}
+
+.x-embed-title {
+  all: unset;
+  cursor: pointer;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.x-embed-title:hover {
+  text-decoration: underline;
+}
+
+.x-actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.x-link {
+  all: unset;
+  cursor: pointer;
+  color: var(--accent, #6965db);
+  font-size: 12px;
+}
+
+.x-link:hover {
+  text-decoration: underline;
+}
+
+.x-svg {
+  display: flex;
+  justify-content: center;
+  cursor: zoom-in;
+}
+
+.x-svg svg {
+  display: block;
+  max-width: 100%;
+  max-height: 640px;
+  height: auto;
+}
+
+.x-blank,
+.x-error {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted, #888);
+}
+
+.x-error {
+  color: #e03131;
+}
+
+.x-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 16px;
+  text-align: center;
+  color: var(--text-muted, #888);
+}
+
+.x-empty strong {
+  color: var(--text, inherit);
+}
+
+.x-empty .x-actions {
+  margin-top: 6px;
+}

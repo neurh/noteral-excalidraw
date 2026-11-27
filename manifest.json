@@ -1,14 +1,43 @@
 {
   "id": "com.neurh.noteral-excalidraw",
-  "name": "noteral excalidraw",
+  "name": "Excalidraw",
   "version": "0.1.0",
   "sdkVersion": "2.1.0",
-  "description": "",
+  "description": "The real Excalidraw whiteboard in Noteral: drawing pages, inline sketches and live embeds, with a shared library and copy as SVG/PNG.",
   "author": "HUSSEIN",
   "repo": "neurh/noteral-excalidraw",
   "entry": "main.js",
   "permissions": [
+    "nodes",
+    "blocks",
+    "menus",
+    "pages.read",
+    "pages.write",
     "editor.read",
+    "editor.write",
+    "navigation",
+    "clipboard",
+    "settings.read",
+    "settings.write",
+    "ui.modal",
     "ui.notify"
-  ]
+  ],
+  "contributes": {
+    "commands": [
+      { "id": "new-drawing", "title": "Excalidraw: New drawing", "description": "Create a whiteboard page and open it.", "keywords": "excalidraw whiteboard diagram draw canvas" },
+      { "id": "insert-sketch", "title": "Excalidraw: Insert sketch", "description": "Add an inline drawing to the open page.", "keywords": "excalidraw draw sketch block" },
+      { "id": "embed-drawing", "title": "Excalidraw: Embed a drawing", "description": "Show a live preview of a drawing in the open page.", "keywords": "excalidraw embed preview" },
+      { "id": "open-drawing", "title": "Excalidraw: Open a drawing", "description": "Jump to one of your drawings.", "keywords": "excalidraw find go" }
+    ],
+    "settings": [
+      { "key": "theme", "type": "select", "label": "Canvas theme", "description": "Follow Noteral, or always use light or dark.", "default": "auto", "section": "Appearance", "options": [ { "value": "auto", "label": "Match Noteral" }, { "value": "light", "label": "Light" }, { "value": "dark", "label": "Dark" } ] },
+      { "key": "font", "type": "select", "label": "Default font", "description": "Font for new text. Existing text keeps its font.", "default": "excalifont", "section": "Appearance", "options": [ { "value": "excalifont", "label": "Excalifont (hand-drawn)" }, { "value": "virgil", "label": "Virgil (classic hand-drawn)" }, { "value": "nunito", "label": "Nunito" }, { "value": "comic", "label": "Comic Shanns" }, { "value": "lilita", "label": "Lilita One" }, { "value": "helvetica", "label": "Helvetica" }, { "value": "cascadia", "label": "Cascadia (code)" } ] },
+      { "key": "grid", "type": "toggle", "label": "Show grid in new drawings", "default": false, "section": "Canvas" },
+      { "key": "snap", "type": "toggle", "label": "Snap to objects", "default": false, "section": "Canvas" },
+      { "key": "welcome", "type": "toggle", "label": "Welcome screen on empty drawings", "default": true, "section": "Canvas" },
+      { "key": "sketchHeight", "type": "slider", "label": "Height of new sketches", "description": "Drag a sketch's bottom edge to resize it.", "default": 420, "min": 180, "max": 1200, "step": 20, "section": "Canvas" },
+      { "key": "saveDelay", "type": "slider", "label": "Save after (ms)", "description": "How long to wait after the last change before saving.", "default": 600, "min": 150, "max": 3000, "step": 50, "section": "Saving" },
+      { "key": "imageMaxSide", "type": "number", "label": "Shrink large images to (px)", "description": "Pasted images are scaled down to this longest side so drawings stay under Noteral's size limit.", "default": 1600, "min": 400, "max": 4096, "section": "Saving" }
+    ]
+  }
 }

@@ -3,10 +3,23 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/noteral-plugin.mjs build",
-    "check": "node scripts/noteral-plugin.mjs check",
-    "release": "node scripts/noteral-plugin.mjs release",
+    "build": "node scripts/build-view.mjs && node scripts/noteral-plugin.mjs build",
+    "check": "node scripts/build-view.mjs && node scripts/noteral-plugin.mjs check",
+    "release": "node scripts/build-view.mjs && node scripts/noteral-plugin.mjs release",
     "submit": "node scripts/noteral-plugin.mjs submit",
-    "status": "node scripts/noteral-plugin.mjs status"
+    "status": "node scripts/noteral-plugin.mjs status",
+    "build:plugin": "node scripts/noteral-plugin.mjs build",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p view",
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "esbuild": "^0.25.11",
+    "fflate": "^0.8.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "typescript": "^5.9.3"
   }
 }
